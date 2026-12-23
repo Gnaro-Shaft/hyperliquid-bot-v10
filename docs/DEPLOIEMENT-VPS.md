@@ -142,6 +142,18 @@ jour-là, et avec lui l'unique copie de l'archive. Le watchdog a écrit
 « contrôle de la sauvegarde indisponible — ignoré » 2 444 fois en neuf jours
 sans que personne ne soit prévenu ; déplacée sur homeserv03 le 25/09/2026.
 
+**La copie passe par le réseau privé (Tailscale), jamais par l'adresse publique.**
+Du 05/12 au 23/12/2026, elle a échoué 19 nuits de suite : un pare-feu avait fermé
+le port 22 public du VPS, et `VPS_HOST` portait encore l'adresse publique.
+`/etc/default/v10-archive-pull` doit porter le nom du VPS sur le réseau privé. En
+changeant ce nom, ajouter la clé du serveur à `known_hosts` **après** avoir comparé
+son empreinte à celle déjà connue ; sinon ssh refuse, et c'est voulu.
+Rétablie le 23/12/2026 : le retard a été rattrapé en un passage. Aucun jour n'a été
+perdu, parce que l'archive du VPS est restée entière.
+
+**Avant de fermer un port du VPS, chercher qui s'en sert** : lancer
+`v10-archive-pull.service` à la main juste après, sans attendre la nuit.
+
 ### Vérification du verrouillage
 
 Éprouvé le 05/09/2026 depuis homeserv02 :
